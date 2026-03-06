@@ -10,6 +10,7 @@ function grabBox(box, mouse) {
     offsetX = mouse.clientX - boxRect.left;
     offsetY = mouse.clientY - boxRect.top;
 
+    box.style.zIndex += 1000;
     box.style.cursor = "grabbing"
 }
 
@@ -31,24 +32,25 @@ function moveBox(box, mouse) {
 
 function dropBox(box) {
     isDragging = false;
+    box.style.zIndex -= 1000;
     box.style.cursor = "grab"
 }
 
 
 boxArea.addEventListener('mousedown', (e) => {
-    if(e.target.classList.contains('drag-box')) {
+    if(e.target.classList.contains('box-area_box')) {
         grabBox(e.target, e);
     }
 });
 
 boxArea.addEventListener('mousemove', (e) => {
-    if(e.target.classList.contains('drag-box')) {
+    if(e.target.classList.contains('box-area_box')) {
         moveBox(e.target, e);
     }
 })
 
 boxArea.addEventListener('mouseup', (e) => {
-    if(e.target.classList.contains('drag-box')) {
+    if(e.target.classList.contains('box-area_box')) {
         dropBox(e.target);
     }
 });

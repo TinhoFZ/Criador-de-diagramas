@@ -13,21 +13,34 @@
             display: block;
         }
 
-        .drag-box {
-            width: 200px; 
+        .box-area_box {
+            width: 100px; 
             height: 100px; 
-            background-color: aquamarine; 
             cursor: grab;
             position: absolute;
         }
     </style>
 </head>
 <body>
-    <div id="box-area">
-        <div class="drag-box"></div>
-        <div class="drag-box"></div>
+    <div id="box-area"></div>
+
+    <div id="box-create">
+        <form id="box-create_form">
+            <button id="box-create_button" type="submit">Criar</button>
+            
+            <input id="box-create_width-input" type="number" placeholder="Input the box width (px)" required>
+            
+            <input id="box-create_height-input" type="number" placeholder="Input the box height (px)" required>
+            
+            <label for="box-create_color-input">Choose the color:</label>
+            <input id="box-create_color-input" type="color" required>
+            
+            <label for="box-create_border-checkbox">Has border:</label>
+            <input id="box-create_border-checkbox" type="checkbox">
+        </form>
     </div>
 
     <script src="drag.js"></script>
+    <script src="create.js"></script>
 </body>
 </html>
