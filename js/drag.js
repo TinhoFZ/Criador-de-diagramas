@@ -16,6 +16,9 @@ function grabBox(boxElement, mouse) {
 
 function moveBox(boxElement, mouse) {
     if (isDragging) {
+        if(document.querySelector('#box-edit')) {
+            document.querySelector('#box-edit').remove();
+        }
         const boxData = boxes.find((object) => object.id === boxElement.dataset.id);
             const newX = mouse.clientX - offsetX;
             const newY = mouse.clientY - offsetY;
@@ -43,19 +46,19 @@ function dropBox(boxElement) {
 
 
 boxArea.addEventListener('mousedown', (event) => {
-    if(event.target.classList.contains('box-area_box')) {
+    if(event.target.classList.contains('box-area-box')) {
         grabBox(event.target, event);
     }
 });
 
 boxArea.addEventListener('mousemove', (event) => {
-    if(event.target.classList.contains('box-area_box')) {
+    if(event.target.classList.contains('box-area-box')) {
         moveBox(event.target, event);
     }
 })
 
 boxArea.addEventListener('mouseup', (event) => {
-    if(event.target.classList.contains('box-area_box')) {
+    if(event.target.classList.contains('box-area-box')) {
         dropBox(event.target);
     }
 });

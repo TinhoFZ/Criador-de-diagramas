@@ -1,9 +1,8 @@
-const createButton = document.querySelector('#box-create_button');
-const widthInput = document.querySelector('#box-create_width-input');
-const heightInput = document.querySelector('#box-create_height-input');
-const colorInput = document.querySelector('#box-create_color-input');
-const borderCheckbox = document.querySelector('#box-create_border-checkbox')
-const createForm = document.querySelector('#box-create_form');
+const createForm = document.querySelector('#box-create-form');
+const widthInput = createForm.querySelector('#box-create-width-input');
+const heightInput = createForm.querySelector('#box-create-height-input');
+const colorInput = createForm.querySelector('#box-create-color-input');
+const borderCheckbox = createForm.querySelector('#box-create-border-checkbox')
 
 let boxes = [];
 
@@ -24,18 +23,18 @@ function createBoxData(width, height, color, border) {
     renderBox(box);
 }
 
-function renderBox(boxElement) {
+function renderBox(boxData) {
     
     const boxDiv = document.createElement('div');
     
-    boxDiv.dataset.id = boxElement.id;
-    boxDiv.classList.add('box-area_box');
+    boxDiv.dataset.id = boxData.id;
+    boxDiv.classList.add('box-area-box');
 
-    boxDiv.style.width = boxElement.width;
-    boxDiv.style.height = boxElement.height;
-    boxDiv.style.backgroundColor = boxElement.color;
+    boxDiv.style.width = `${boxData.width}px`;
+    boxDiv.style.height = `${boxData.height}px`;
+    boxDiv.style.backgroundColor = boxData.color;
 
-    if(boxElement.border) {
+    if(boxData.border) {
         boxDiv.style.border = 'solid black 2px'
     }
 
@@ -47,7 +46,7 @@ function renderBox(boxElement) {
 
 function createOptionDiv(boxElement) {
     const optionDiv = document.createElement('div');
-    optionDiv.classList.add('box-area_option-div');
+    optionDiv.classList.add('box-area-option-div');
     optionDiv.innerText = '^';
     optionDiv.style.userSelect = 'none';
     
@@ -58,7 +57,7 @@ function createOptionDiv(boxElement) {
 
 function createNameP(boxElement) {
     const textDiv = document.createElement('p');
-    textDiv.classList.add('box-area_name-p');
+    textDiv.classList.add('box-area-name-p');
 
     boxElement.appendChild(textDiv);
 
