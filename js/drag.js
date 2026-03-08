@@ -3,54 +3,59 @@ const boxArea = document.querySelector('#box-area');
 let offsetX, offsetY = 0;
 let isDragging = false;
 
-function grabBox(box, mouse) {
+function grabBox(boxElement, mouse) {
     isDragging = true;
 
-    const boxRect = box.getBoundingClientRect();
+    const boxRect = boxElement.getBoundingClientRect();
     offsetX = mouse.clientX - boxRect.left;
     offsetY = mouse.clientY - boxRect.top;
 
-    box.style.zIndex += 1000;
-    box.style.cursor = "grabbing"
+    boxElement.style.zIndex += 1000;
+    boxElement.style.cursor = "grabbing"
 }
 
-function moveBox(box, mouse) {
+function moveBox(boxElement, mouse) {
     if (isDragging) {
-        const newX = mouse.clientX - offsetX;
-        const newY = mouse.clientY - offsetY;
+        const boxData = boxes.find((object) => object.id === boxElement.dataset.id);
+            const newX = mouse.clientX - offsetX;
+            const newY = mouse.clientY - offsetY;
 
-        const boxRect = box.getBoundingClientRect();
-        const boxAreaRect = boxArea.getBoundingClientRect();
+            const boxRect = boxElement.getBoundingClientRect();
+            const boxAreaRect = boxArea.getBoundingClientRect();
 
-        const rightLimit = boxAreaRect.width - boxRect.width;
-        const bottomLimit = boxAreaRect.height - boxRect.height;
+            const rightLimit = boxAreaRect.width - boxRect.width;
+            const bottomLimit = boxAreaRect.height - boxRect.height;
 
-        newX > boxAreaRect.left && newX < rightLimit ? box.style.left = `${newX}px`: null;
-        newY > boxAreaRect.top && newY < bottomLimit ? box.style.top = `${newY}px` : null;
+            newX > boxAreaRect.left && newX < rightLimit ? boxData.x = `${newX}px`: null;
+            newY > boxAreaRect.top && newY < bottomLimit ? boxData.y = `${newY}px` : null;
+            
+            boxElement.style.left = boxData.x;
+            boxElement.style.top = boxData.y;
+    
     }
 }
 
-function dropBox(box) {
+function dropBox(boxElement) {
     isDragging = false;
-    box.style.zIndex -= 1000;
-    box.style.cursor = "grab"
+    boxElement.style.zIndex -= 1000;
+    boxElement.style.cursor = "grab"
 }
 
 
-boxArea.addEventListener('mousedown', (e) => {
-    if(e.target.classList.contains('box-area_box')) {
-        grabBox(e.target, e);
+boxArea.addEventListener('mousedown', (event) => {
+    if(event.target.classList.contains('box-area_box')) {
+        grabBox(event.target, event);
     }
 });
 
-boxArea.addEventListener('mousemove', (e) => {
-    if(e.target.classList.contains('box-area_box')) {
-        moveBox(e.target, e);
+boxArea.addEventListener('mousemove', (event) => {
+    if(event.target.classList.contains('box-area_box')) {
+        moveBox(event.target, event);
     }
 })
 
-boxArea.addEventListener('mouseup', (e) => {
-    if(e.target.classList.contains('box-area_box')) {
-        dropBox(e.target);
+boxArea.addEventListener('mouseup', (event) => {
+    if(event.target.classList.contains('box-area_box')) {
+        dropBox(event.target);
     }
 });

@@ -1,29 +1,33 @@
-function enableInput(box) {
+function enableInput(boxElement) {
     const input = document.createElement('input');
     
-    box.childNodes.forEach(element => {
+    boxElement.childNodes.forEach(element => {
         if(element.classList.contains('box-area_name-p')) {
             input.value = element.innerText;
             element.innerText = '';
         }
     });
     
-    input.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            box.childNodes.forEach(element => {
+    input.addEventListener('keypress', (event) => {
+        if (event.key === 'Enter') {
+
+            const boxData = boxes.find((object) => object.id === boxElement.dataset.id); 
+            boxData.text = input.value;
+
+            boxElement.childNodes.forEach(element => {
                 if(element.classList.contains('box-area_name-p')) {
-                    element.innerText = input.value;
+                    element.innerText = boxData.text;
                     input.remove();
                 }
-            });
+            })
         }
-    })
+    });
 
-    box.appendChild(input);
+    boxElement.appendChild(input);
 }
 
-boxArea.addEventListener('dblclick', (e) => {
-    if (e.target.classList.contains('box-area_box')) {
-        enableInput(e.target);
+boxArea.addEventListener('dblclick', (event) => {
+    if (event.target.classList.contains('box-area_box')) {
+        enableInput(event.target);
     }
 });
