@@ -38,7 +38,7 @@ function createMenu(boxElement) {
 function placeMenu(menu, x, y) {
     menu.style.top = `${y}px`;
     menu.style.left = `${x}px`;
-    boxArea.appendChild(menu);
+    boxAreaView.appendChild(menu);
 }
 
 function editBox(form, boxElement, boxData) {
@@ -63,7 +63,7 @@ function editBox(form, boxElement, boxData) {
     document.querySelector('#box-edit').remove();    
 }
 
-boxArea.addEventListener('click', (event) => {
+boxAreaView.addEventListener('click', (event) => {
     if(event.target.classList.contains('box-area-option-div')) {
         if(!document.querySelector('#box-edit')) {
             createMenu(event.target.parentElement);

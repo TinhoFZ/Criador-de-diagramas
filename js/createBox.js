@@ -41,7 +41,7 @@ function renderBox(boxData) {
     createOptionDiv(boxDiv);
     createNameP(boxDiv);
 
-    document.querySelector('#box-area').appendChild(boxDiv);
+    document.querySelector('#box-area-view').appendChild(boxDiv);
 }
 
 function createOptionDiv(boxElement) {

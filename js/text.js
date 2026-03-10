@@ -25,7 +25,7 @@ function enableInput(boxElement) {
     boxElement.appendChild(input);
 }
 
-boxArea.addEventListener('dblclick', (event) => {
+boxAreaView.addEventListener('dblclick', (event) => {
     if (event.target.classList.contains('box-area-box')) {
         enableInput(event.target);
     }
